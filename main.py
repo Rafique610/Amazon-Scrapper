@@ -83,6 +83,11 @@ def main():
                 # Styles are read from whatever page scrape_product just navigated to
                 data["styles"] = style_scraper.get_styles()  # only this call now
                 
+                # Reviews — page is already on this product's detail page
+                review_locators = review_scraper.get_visible_reviews()
+                data["reviews"] = [review_scraper.parse_review(r) for r in review_locators]
+                print(f"  → {len(data['reviews'])} featured reviews found")
+                
                 detailed_results.append(data)
                 print(data)
             except Exception as e:
